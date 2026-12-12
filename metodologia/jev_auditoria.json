@@ -1,0 +1,170 @@
+{
+  "corpus": "JEV — Eleições brasileiras de 2022",
+  "versao": "1.0",
+  "periodo": [
+    "2022-08-01",
+    "2022-11-30"
+  ],
+  "n": 1000,
+  "triagem": {
+    "falsas_antes_da_deduplicacao": 853,
+    "verdadeiras_antes_da_deduplicacao": 933,
+    "falsas_removidas_por_duplicacao": 273,
+    "verdadeiras_removidas_por_duplicacao": 12,
+    "falsas_elegiveis": 580,
+    "verdadeiras_elegiveis": 921
+  },
+  "mes_por_classe": {
+    "2022-08": 72,
+    "2022-09": 106,
+    "2022-10": 237,
+    "2022-11": 85
+  },
+  "por_rotulo": {
+    "falsa": {
+      "n": 500,
+      "fonte": {
+        "FakeRecogna 2.0": 59,
+        "FactPolCheckBr": 441
+      },
+      "veiculo": {
+        "Boatos.org": 185,
+        "Fato ou Boato (Justiça Eleitoral)": 36,
+        "Aos Fatos": 65,
+        "Projeto Comprova": 26,
+        "Agência Lupa": 58,
+        "Fato ou Fake": 48,
+        "UOL Confere": 39,
+        "AFP Checamos": 32,
+        "E-farsas": 10,
+        "Estadão Verifica": 1
+      },
+      "tema": {
+        "urnas_e_integridade": 127,
+        "regras_e_justica_eleitoral": 97,
+        "pesquisas_e_resultado": 42,
+        "contexto_da_disputa": 133,
+        "campanha_apoios_e_propostas": 101
+      },
+      "palavras": {
+        "min": 7,
+        "p25": 10.0,
+        "mediana": 12.0,
+        "p75": 14.0,
+        "max": 31,
+        "media": 12.666
+      },
+      "forma_do_texto": {
+        "manchete_sem_hashtag": 185,
+        "alegacao_apos_veredito": 184,
+        "alegacao_no_lide_da_checagem": 18,
+        "alegacao_reconstituida_por_leitura": 93,
+        "alegacao_midia_expressa": 5,
+        "alegacao_da_pergunta_binaria": 10,
+        "alegacao_atribuida_no_lide": 5
+      },
+      "sinal_eleitoral_explicito": 339
+    },
+    "verdadeira": {
+      "n": 500,
+      "fonte": {
+        "Agência Brasil": 243,
+        "G1": 257
+      },
+      "veiculo": {
+        "Agência Brasil": 243,
+        "G1": 257
+      },
+      "tema": {
+        "urnas_e_integridade": 86,
+        "contexto_da_disputa": 156,
+        "regras_e_justica_eleitoral": 126,
+        "pesquisas_e_resultado": 39,
+        "campanha_apoios_e_propostas": 93
+      },
+      "palavras": {
+        "min": 7,
+        "p25": 10.0,
+        "mediana": 12.0,
+        "p75": 14.0,
+        "max": 29,
+        "media": 12.634
+      },
+      "forma_do_texto": {
+        "manchete_publicada": 500
+      },
+      "sinal_eleitoral_explicito": 387
+    }
+  },
+  "pareamento": {
+    "pares": 500,
+    "mes_igual": 500,
+    "tema_igual": 433,
+    "faixa_de_comprimento_igual": 466,
+    "diferenca_media_absoluta_palavras": 0.464,
+    "mes_significa": {
+      "falsa": "mês da checagem",
+      "verdadeira": "mês da publicação"
+    },
+    "faixas_palavras": [
+      [
+        7,
+        10
+      ],
+      [
+        11,
+        14
+      ],
+      [
+        15,
+        19
+      ],
+      [
+        20,
+        32
+      ]
+    ]
+  },
+  "sha256": {
+    "jev_entrada.jsonl": "48a09a3ceae2c2be0e1fa081886ed42c099df844f3cf6c2a13514990413f4df2",
+    "jev_gabarito.jsonl": "8a44978a5a8daf054b9ac5a4debbb3a3a901ad415fd3b7f053f47df748427899"
+  },
+  "verificacao_independente": {
+    "estado": "aprovado",
+    "linhas_validas_de_entrada": 1000,
+    "rotulos_validos_e_associados_por_id": 1000,
+    "ids_unicos": 1000,
+    "textos_normalizados_unicos": 1000,
+    "urls_de_proveniencia_unicas": 1000,
+    "marcas_editoriais_explicitas_pelos_padroes_testados": 0,
+    "links_na_entrada": 0,
+    "pares_no_mes_com_duas_classes": 500,
+    "auc_usando_apenas_comprimento_palavras_para_prever_verdadeira": 0.5008,
+    "auc_usando_apenas_comprimento_caracteres_para_prever_verdadeira": 0.5225
+  },
+  "proveniencia_verificada": {
+    "rotulos_falsos_conferidos_nos_arquivos_originais": {
+      "FakeRecogna 2.0": 59,
+      "FactPolCheckBr": 441
+    },
+    "factpolcheckbr": {
+      "repositorio": "https://github.com/Interfaces-UFSCAR/Dataset-FactPolCheckBr",
+      "commit": "e4b4feafce9b83789a517f649abb39ad4645f1b3",
+      "sha256_csv_local": "7f0c9443dcf2d7fb15ef3320eb1bfeb8b0d67f4689a13757b33809f200e84681",
+      "rotulos_no_csv": {
+        "Falsa": 1820,
+        "": 50,
+        "Parcialmente verdadeira": 3,
+        "Verdadeira": 9
+      }
+    },
+    "fakerecogna_2_extrativa": {
+      "repositorio": "https://huggingface.co/datasets/recogna-nlp/fakerecogna2-extrativa",
+      "sha256_csv": "ba70bcf773be0559d75cb6fcbb1757d0686051fa1b6191ed2c787448c0089d84",
+      "rotulos_no_csv": {
+        "1": 26400,
+        "0": 26400
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+dados/*.jsonl -text
+metodologia/jev_auditoria.json -text
+metodologia/nota.txt -text
+*.md text eol=lf
+SHA256SUMS text eol=lf

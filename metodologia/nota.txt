@@ -1,0 +1,128 @@
+Corpus JEV — Eleições brasileiras de 2022
+Versão 1.0, fixada em 12 de dezembro de 2026
+
+Escopo
+
+São 1.000 entradas em português do Brasil, 500 com referência falsa e 500
+com referência verdadeira. A cobertura vai de 1º de agosto a 30 de novembro
+de 2022 e inclui a campanha presidencial, a votação e seus desdobramentos
+imediatos. A unidade experimental é uma entrada textual curta.
+
+Na classe verdadeira, a unidade é uma manchete factual publicada. Na classe
+falsa, é a alegação avaliada por uma agência de checagem. Entre as 500
+alegações falsas, 93 foram reconstituídas por leitura da checagem e as demais
+foram obtidas por regras identificáveis de extração. A forma de obtenção
+de cada entrada está no campo forma_do_texto do gabarito.
+
+Composição
+
+  Classe verdadeira     243 Agência Brasil e 257 G1
+  Classe falsa          441 FactPolCheckBr e 59 FakeRecogna 2.0
+
+  Mês de referência     Falsa   Verdadeira
+  Agosto                   72           72
+  Setembro                106          106
+  Outubro                 237          237
+  Novembro                 85           85
+
+Para a classe falsa, o mês é o da checagem. Para a verdadeira, é o da
+publicação da manchete. O pareamento controla a composição da amostra
+e permite que os dois itens de um par tratem de acontecimentos distintos.
+O tema de pareamento é uma categoria atribuída por regras lexicais.
+
+Arquivos
+
+  jev_entrada.jsonl
+    As 1.000 entradas congeladas em JSON Lines UTF-8.
+    Campos id e texto. Enviar ao JEV somente o valor de texto, um item por
+    classificação. O id serve para registrar a resposta localmente.
+
+  jev_gabarito.jsonl
+    Os rótulos falsa e verdadeira se ligam à entrada pelo campo id. Cada
+    linha registra URL, título de origem, fonte, veículo, data de referência,
+    forma de obtenção do texto, número de palavras, tema e par de pareamento.
+    Usar o gabarito na etapa de avaliação, após registrar as previsões.
+    O id FactPolCheckBr com sufixo numérico indica a posição lógica do
+    registro em com_texto.csv, contando o cabeçalho como posição 1.
+    O id FakeRecogna 2.0 corresponde ao campo de origem Unnamed: 0.
+
+  jev_auditoria.json
+    Contagens, critérios de comparação, verificações de integridade e hashes
+    SHA-256 dos dois arquivos JSONL.
+
+Seleção e validação
+
+No FactPolCheckBr, o CSV combinado contém 1.882 registros. São 1.820 com
+rótulo Falsa, nove com rótulo Verdadeira, três parciais e 50 sem rótulo.
+Os textos integrais da coluna texto são as checagens publicadas. O corpus
+JEV recupera apenas alegações associadas ao rótulo Falsa.
+
+O FakeRecogna 2.0 extrativo contém 52.800 registros e fornece casos falsos
+suplementares com marca editorial explícita no título de origem. Os
+campos de corpo e subtítulo foram dispensados, e as marcas editoriais
+foram retiradas durante a extração das alegações.
+
+Para as manchetes verdadeiras, foram recuperadas as listagens da cobertura
+Eleições 2022 da Agência Brasil e os índices diários e páginas de publicação
+do G1. Para a seleção, as manchetes passaram por filtros de data, assunto,
+formato declarativo e rastreabilidade. Marcadores de apresentação, como
+o nome do portal no fim do título para indexação, foram retirados da entrada.
+
+Houve triagem automática e revisão dirigida de exemplos ambíguos,
+redundantes ou distantes do recorte. A deduplicação usa URL, texto
+normalizado e similaridade de palavras e trigramas. O pareamento otimiza
+proximidade de extensão, tema e data dentro de cada mês.
+
+As duas classes têm mediana de 12 palavras. Dos 500 pares, 433 compartilham
+o tema atribuído e 466 têm a mesma faixa de extensão. A diferença absoluta
+média é de 0,464 palavra por par. A AUC usando somente o número de palavras
+para ordenar a classe verdadeira é 0,5008. A validação confirmou 1.000
+IDs, 1.000 textos normalizados e 1.000 URLs distintos. As marcas
+explícitas de veredito testadas tiveram zero ocorrências na entrada.
+
+Interpretação dos resultados
+
+O desenho mede a classificação binária do JEV a partir de manchetes e
+alegações eleitorais curtas, incluindo narrativas de campanha sobre os
+candidatos. Os rótulos falsos vêm de checagens já publicadas. O rótulo
+verdadeira é uma referência jornalística baseada na manchete e no veículo,
+sem rechecagem independente de cada fato. Uma manchete que atribui uma
+declaração a alguém tem como fato de referência a atribuição da fala.
+
+O pareamento reduz a diferença de extensão e controla o mês. O estilo
+editorial e a origem das duas classes ainda podem influenciar o desempenho.
+Há repetição possível de acontecimentos e narrativas com redações
+diferentes. A amostra é balanceada por desenho e se refere ao pleito
+de 2022. As métricas devem ser interpretadas nesse escopo.
+
+Referências e rastreabilidade
+
+FactPolCheckBr. Iasulaitis et al. (2025). DOI 10.53805/lads.v5i1.76.
+https://datainscience.com.br/lads/article/view/76
+https://github.com/Interfaces-UFSCAR/Dataset-FactPolCheckBr/tree/e4b4feafce9b83789a517f649abb39ad4645f1b3
+Licença declarada no repositório CC BY-NC-SA 4.0.
+
+FakeRecogna 2.0. Garcia et al. (2024). PROPOR 2024, p. 86–96.
+https://aclanthology.org/2024.propor-1.9/
+https://huggingface.co/datasets/recogna-nlp/fakerecogna2-extrativa
+Arquivo fakerecogna_extrativo.csv.
+SHA-256 ba70bcf773be0559d75cb6fcbb1757d0686051fa1b6191ed2c787448c0089d84.
+
+Agência Brasil. Cobertura Eleições 2022.
+https://agenciabrasil.ebc.com.br/tags/eleicoes-2022
+
+G1. Índice público de notícias e arquivo Eleições 2022.
+https://g1.globo.com/sitemap/g1/sitemap.xml
+https://g1.globo.com/politica/eleicoes/2022/
+
+Foram clonados e inspecionados FactPolCheckBr, Fake.br-Corpus, FakeRecogna,
+FakeTrue.Br, Fakepedia-Corpus, FACTCK.BR e fakenews-data. O Fake.Br oferece
+pares com textos completos, majoritariamente de 2016 a 2018, e não abrange
+o pleito presidencial de 2022. O FactPolCheckBr tem o recorte desejado
+e fornece a maior parte das alegações falsas. A triagem do FakeRecogna
+2.0 mostrou poucos candidatos verdadeiros na cobertura de 2022. Essas
+características motivaram a composição em quatro fontes.
+https://github.com/roneysco/Fake.br-Corpus
+
+A coleta, a curadoria dirigida e os verificadores estão na pasta work
+desta tarefa. Nenhuma predição do JEV foi necessária para a seleção.
